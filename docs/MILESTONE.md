@@ -22,32 +22,45 @@ Build and deploy a single-page MERN video streaming application. Users can uploa
 
 **Progress: 0/11**
 
-### Issue #01 — Initial Deployment Setup with MongoDB Atlas and Render
+### Issue #01 — Client and Server Initial Setup
 
-- [ ] Create a MongoDB Atlas account and project.
-- [ ] Create the initial database and database user.
-- [ ] Configure MongoDB network access.
-- [ ] Create a Render account.
-- [ ] Understand Render Web Services and Static Sites.
-- [ ] Prepare the GitHub repository for deployment.
-- [ ] Understand development and production environment variables.
-- [ ] Document the initial deployment configuration.
-
-### Issue #02 — Initialize Project and Install Dependencies
+**Client setup**
 
 - [ ] Create React + Vite frontend using JavaScript.
 - [ ] Configure Tailwind CSS.
 - [ ] Install Redux Toolkit and React Redux.
 - [ ] Install React Icons.
-- [ ] Initialize Node.js backend.
+- [ ] Create the initial frontend folder structure.
+- [ ] Configure the frontend development server.
+
+**Server setup**
+
+- [ ] Initialize Node.js backend project.
+- [ ] Configure Express.js server.
 - [ ] Install Express, Mongoose, Multer, dotenv, and cors.
-- [ ] Configure development scripts.
+- [ ] Configure environment variables.
+- [ ] Configure CORS and JSON middleware.
+- [ ] Create the initial backend folder structure.
+- [ ] Configure the backend development server.
+- [ ] Verify client and server run successfully.
+
+### Issue #02 — Initial Deployment Setup with MongoDB Atlas and Render
+
+- [ ] Create a MongoDB Atlas account and project.
+- [ ] Create the initial database and database user.
+- [ ] Configure MongoDB network access.
+- [ ] Obtain and configure the MongoDB connection string.
+- [ ] Create a Render account.
+- [ ] Understand Render Web Services and Static Sites.
+- [ ] Connect the project GitHub repository to Render.
+- [ ] Understand development and production environment variables.
+- [ ] Prepare initial deployment configuration.
 
 ### Issue #03 — Backend Architecture and MongoDB Connection
 
-- [ ] Create backend folder structure.
+- [ ] Organize backend folder structure.
 - [ ] Configure Express server and environment variables.
-- [ ] Connect MongoDB using Mongoose.
+- [ ] Connect MongoDB Atlas using Mongoose.
 - [ ] Initialize GridFSBucket after database connection.
 - [ ] Create `gridfs.js`.
 - [ ] Create Video metadata model.
@@ -152,6 +165,7 @@ React Frontend → Express Backend → MongoDB Atlas → GridFS → Video Stream
 
 ## Completion Criteria
 
+- [ ] Client and server initial setup completed.
 - [ ] Initial MongoDB Atlas and Render setup completed.
 - [ ] Users can upload videos.
 - [ ] Videos are stored in MongoDB GridFS.
