@@ -16,7 +16,7 @@ Build and deploy a single-page MERN video streaming application. Users can uploa
 - Streaming: Node.js Streams, GridFS, HTTP Range Requests
 - Deployment: MongoDB Atlas, Render
 
-## Milestone 1 — Complete Application and Deployment
+## Milestone 1 — MERN Video Streaming Website
 
 **Total issues: 11**
 
