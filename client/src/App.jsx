@@ -20,8 +20,11 @@ const App = () => {
 
   console.log("video", videos);
 
+  console.log("data[0]", data[0]);
+
   const [selectedVideo, setSelectedVideo] = useState(null);
   const [showModal, setShowModal] = useState(false);
+console.log("select",selectedVideo);
 
   useEffect(() => {
     if (data && data.length > 0) {

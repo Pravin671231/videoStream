@@ -22,7 +22,7 @@ const VideoGrid = ({ videos, selectedVideo, onVideoSelect }) => {
           <VideoCard
             key={video._id}
             video={video}
-            active={selectedVideo?.id === video.id}
+            active={selectedVideo?._id === video._id}
             onClick={() => onVideoSelect(video)}
           />
         ))}
