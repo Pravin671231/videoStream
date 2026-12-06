@@ -10,20 +10,25 @@ import initialVideos from "./data/videos";
 import useVideo from "./app/hook/useVideos";
 
 const App = () => {
-  const { data,getVideos } = useVideo();
+  const { data, getVideos } = useVideo();
 
-  useEffect(()=>{
+  useEffect(() => {
     getVideos();
-    
-  },[])
-  console.log(data);
+  }, []);
 
-  const [videos, setVideos] = useState(initialVideos);
+  const [videos, setVideos] = useState([]);
 
-  const [selectedVideo, setSelectedVideo] = useState(initialVideos[0]);
+  console.log("video", videos);
 
+  const [selectedVideo, setSelectedVideo] = useState(null);
   const [showModal, setShowModal] = useState(false);
-  console.log(showModal, "model");
+
+  useEffect(() => {
+    if (data && data.length > 0) {
+      setVideos(data);
+      setSelectedVideo(data[0]);
+    }
+  }, [data]);
 
   const handleUpload = (newVideo) => {
     setVideos((prev) => [newVideo, ...prev]);

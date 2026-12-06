@@ -1,4 +1,6 @@
 import { FaPlayCircle } from "react-icons/fa";
+const thumbnail= "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800"
+
 
 const VideoCard = ({ video, onClick, active }) => {
   return (
@@ -12,7 +14,7 @@ const VideoCard = ({ video, onClick, active }) => {
       <div className="relative aspect-video overflow-hidden">
 
         <img
-          src={video.thumbnail}
+          src={thumbnail}
           alt={video.title}
           className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
         />

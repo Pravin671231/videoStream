@@ -7,5 +7,5 @@ export const uploadVideoAPI = async (formData) => {
 
 export const getAllVideosAPI = async () => {
   const res = await api.get("/videos");
-  return res.data;
+  return res.data.data;
 };
