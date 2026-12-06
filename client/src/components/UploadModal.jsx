@@ -4,7 +4,7 @@ import useVideo from "../app/hook/useVideos";
 import UploadProgress from "./UploadProgress";
 
 const UploadModal = ({ onClose }) => {
-  const { uploading, uploadVideoHandler, getVideos, loading } = useVideo();
+  const { uploading, uploadVideoHandler, getVideos } = useVideo();
 
   const [success, setSuccess] = useState(false);
 
