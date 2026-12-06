@@ -1,6 +1,8 @@
 import VideoCard from "./VideoCard";
-
+ 
 const VideoGrid = ({ videos, selectedVideo, onVideoSelect }) => {
+
+
   return (
     <section className="mt-10">
 
@@ -18,9 +20,9 @@ const VideoGrid = ({ videos, selectedVideo, onVideoSelect }) => {
 
         {videos.map((video) => (
           <VideoCard
-            key={video.id}
+            key={video._id}
             video={video}
-            active={selectedVideo?.id === video.id}
+            active={selectedVideo?._id === video._id}
             onClick={() => onVideoSelect(video)}
           />
         ))}

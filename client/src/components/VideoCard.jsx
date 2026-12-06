@@ -1,5 +1,5 @@
 import { FaPlayCircle } from "react-icons/fa";
-
+import thumbnail from "../assets/video-thumbnil.jpg" 
 const VideoCard = ({ video, onClick, active }) => {
   return (
     <div
@@ -8,11 +8,9 @@ const VideoCard = ({ video, onClick, active }) => {
         active ? "ring-2 ring-red-500" : ""
       }`}
     >
-
       <div className="relative aspect-video overflow-hidden">
-
         <img
-          src={video.thumbnail}
+          src={video.thumbnail || thumbnail}
           alt={video.title}
           className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
         />
@@ -20,7 +18,6 @@ const VideoCard = ({ video, onClick, active }) => {
         <div className="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
           <FaPlayCircle className="text-5xl text-white" />
         </div>
-
       </div>
 
       <div className="p-3">
@@ -32,7 +29,6 @@ const VideoCard = ({ video, onClick, active }) => {
           {video.description}
         </p>
       </div>
-
     </div>
   );
 };

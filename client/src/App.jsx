@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import Navbar from "./components/Navbar";
 import VideoPlayer from "./components/VideoPlayer";
@@ -7,14 +7,26 @@ import VideoGrid from "./components/VideoGrid";
 import UploadModal from "./components/UploadModal";
 
 import initialVideos from "./data/videos";
+import useVideo from "./app/hook/useVideos";
 
 const App = () => {
-  const [videos, setVideos] = useState(initialVideos);
+  const { data, getVideos } = useVideo();
 
-  const [selectedVideo, setSelectedVideo] = useState(initialVideos[0]);
+  useEffect(() => {
+    getVideos();
+  }, []);
 
+  const [videos, setVideos] = useState([]);
+
+  const [selectedVideo, setSelectedVideo] = useState(null);
   const [showModal, setShowModal] = useState(false);
-  console.log(showModal, "model");
+
+  useEffect(() => {
+    if (data && data.length > 0) {
+      setVideos(data);
+      setSelectedVideo(data[0]);
+    }
+  }, [data]);
 
   const handleUpload = (newVideo) => {
     setVideos((prev) => [newVideo, ...prev]);
