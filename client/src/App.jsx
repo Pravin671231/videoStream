@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import Navbar from "./components/Navbar";
 import VideoPlayer from "./components/VideoPlayer";
@@ -7,8 +7,17 @@ import VideoGrid from "./components/VideoGrid";
 import UploadModal from "./components/UploadModal";
 
 import initialVideos from "./data/videos";
+import useVideo from "./app/hook/useVideos";
 
 const App = () => {
+  const { data,getVideos } = useVideo();
+
+  useEffect(()=>{
+    getVideos();
+    
+  },[])
+  console.log(data);
+
   const [videos, setVideos] = useState(initialVideos);
 
   const [selectedVideo, setSelectedVideo] = useState(initialVideos[0]);

@@ -1,9 +1,10 @@
-import { configureStore } from '@reduxjs/toolkit';
+import { configureStore } from "@reduxjs/toolkit";
+import videosReducer from "../features/videosSlice";
 
-
-const store=configureStore({
+const store = configureStore({
   reducer: {
     // Add your reducers here
+    videos: videosReducer,
   },
 });
 
