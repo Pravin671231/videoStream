@@ -1,9 +1,60 @@
-function App() {
+import { useState } from "react";
+
+import Navbar from "./components/Navbar";
+import VideoPlayer from "./components/VideoPlayer";
+import VideoDetails from "./components/VideoDetails";
+import VideoGrid from "./components/VideoGrid";
+import UploadModal from "./components/UploadModal";
+
+import initialVideos from "./data/videos";
+
+const App = () => {
+  const [videos, setVideos] = useState(initialVideos);
+
+  const [selectedVideo, setSelectedVideo] = useState(initialVideos[0]);
+
+  const [showModal, setShowModal] = useState(false);
+  console.log(showModal, "model");
+
+  const handleUpload = (newVideo) => {
+    setVideos((prev) => [newVideo, ...prev]);
+    setSelectedVideo(newVideo);
+    setShowModal(false);
+  };
+
+  const handleVideoSelect = (video) => {
+    setSelectedVideo(video);
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
+
   return (
-    <>
-      <h1 className="text-red-500">Welcome to Vite</h1>
-    </>
+    <div className="min-h-screen bg-[#0f0f0f] text-white">
+      <Navbar onUploadClick={() => setShowModal(true)} />
+
+      <main className="max-w-7xl mx-auto px-4 md:px-8 py-6">
+        <VideoPlayer video={selectedVideo} />
+
+        <VideoDetails video={selectedVideo} />
+
+        <VideoGrid
+          videos={videos}
+          selectedVideo={selectedVideo}
+          onVideoSelect={handleVideoSelect}
+        />
+      </main>
+
+      {showModal && (
+        <UploadModal
+          onClose={() => setShowModal(false)}
+          onUpload={handleUpload}
+        />
+      )}
+    </div>
   );
-}
+};
 
 export default App;
