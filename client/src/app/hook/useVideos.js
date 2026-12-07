@@ -1,6 +1,7 @@
 import { useCallback } from "react";
 import { fetchVideos, uploadVideo } from "../../features/videosThunk";
 import { useDispatch, useSelector } from "react-redux";
+import { getVideoStreamURL } from "../../services/videoService";
 
 const useVideo = () => {
   const dispatch = useDispatch();
@@ -17,40 +18,21 @@ const useVideo = () => {
     return dispatch(fetchVideos()).unwrap();
   }, [dispatch]);
 
-  //   // Upload video
-  //   const addVideo = (formData) => {
-  //     return dispatch(uploadVideo(formData));
-  //   };
+ const getStreamUrl = useCallback((videoId) => {
+    return getVideoStreamURL(videoId);
+  }, []);
 
-  //   // Select video
-  //   const selectVideo = (video) => {
-  //     dispatch(setSelectedVideo(video));
-  //   };
-
-  //   // Clear selected video
-  //   const resetSelectedVideo = () => {
-  //     dispatch(clearSelectedVideo());
-  //   };
-
-  //   // Clear error
-  //   const resetError = () => {
-  //     dispatch(clearVideoError());
-  //   };
 
   return {
     data,
-    // selectedVideo,
     loading,
-    // uploading,
     error,
 
     getVideos,
     uploading,
     uploadVideoHandler,
-    // addVideo,
-    // selectVideo,
-    // resetSelectedVideo,
-    // resetError,
+    getStreamUrl
+   
   };
 };
 
