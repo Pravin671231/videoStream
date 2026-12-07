@@ -1,4 +1,8 @@
-import { getAllVideosService, uploadVideoService } from "./video.service.js";
+import {
+  getAllVideosService,
+  streamVideoService,
+  uploadVideoService,
+} from "./video.service.js";
 
 export const uploadVideoController = async (req, res) => {
   try {
@@ -45,5 +49,44 @@ export const getAllVideosController = async (req, res) => {
       success: false,
       message: error.message,
     });
+  }
+};
+
+export const streamVideoController = async (req, res, next) => {
+  try {
+    const id = req.params.id;
+    const range = req.headers.range;
+
+    const result = await streamVideoService(id, range);
+
+    const { video, downloadStream, start, end, fileSize, statusCode } = result;
+
+    res.status(statusCode);
+
+    res.set({
+      "Content-Type": video.mimeType,
+      "Accept-Ranges": "bytes",
+      "Content-Length": end - start + 1,
+    });
+
+    if (statusCode === 206) {
+      res.set("Content-Range", `bytes ${start}-${end}/${fileSize}`);
+    }
+
+    downloadStream.on("error", (error) => {
+      if (!res.headersSent) {
+        next(error);
+      } else {
+        res.destroy(error);
+      }
+    });
+
+    downloadStream.pipe(res);
+  } catch (error) {
+    if (error.contentRange) {
+      res.set("Content-Range", error.contentRange);
+    }
+
+    next(error);
   }
 };

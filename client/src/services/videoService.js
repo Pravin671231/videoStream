@@ -9,3 +9,9 @@ export const getAllVideosAPI = async () => {
   const res = await api.get("/videos");
   return res.data.data;
 };
+
+export const getVideoStreamURL = (videoId) => {
+  return api.getUri({
+    url: `/videos/${videoId}/stream`,
+  });
+};
